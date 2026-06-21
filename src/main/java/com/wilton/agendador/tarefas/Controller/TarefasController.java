@@ -1,7 +1,7 @@
 package com.wilton.agendador.tarefas.Controller;
 import com.wilton.agendador.tarefas.Business.TarefasService;
 import com.wilton.agendador.tarefas.Business.dto.TarefasDTO;
-import com.wilton.agendador.tarefas.Infrastructute.enums.StatusNotificEnun;
+import com.wilton.agendador.tarefas.Infrastructute.enums.StatusNotificationEnum;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.format.annotation.DateTimeFormat;
@@ -46,7 +46,7 @@ public class TarefasController {
 
     }
     @PatchMapping
-    public ResponseEntity<TarefasDTO> alteraStatusNotificacao(@RequestParam("status")StatusNotificEnun status,
+    public ResponseEntity<TarefasDTO> alteraStatusNotificacao(@RequestParam("status") StatusNotificationEnum status,
                                                               @RequestParam ("id") String id){
         return ResponseEntity.ok(tarefasService.alteraStatus(status, id));
     }

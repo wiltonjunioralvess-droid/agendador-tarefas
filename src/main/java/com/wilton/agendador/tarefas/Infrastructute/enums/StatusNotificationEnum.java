@@ -1,5 +1,6 @@
 package com.wilton.agendador.tarefas.Infrastructute.enums;
 
-public enum StatusNotificEnun {
+public enum StatusNotificationEnum {
+
     PENDENTE, NOTIFICADO, CANCELADO
 }
