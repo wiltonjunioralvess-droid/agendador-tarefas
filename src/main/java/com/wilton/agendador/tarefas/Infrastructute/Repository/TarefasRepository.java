@@ -1,6 +1,7 @@
 package com.wilton.agendador.tarefas.Infrastructute.Repository;
 
 import com.wilton.agendador.tarefas.Infrastructute.Entity.TarefasEntity;
+import com.wilton.agendador.tarefas.Infrastructute.enums.StatusNotificationEnum;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
@@ -11,7 +12,10 @@ import java.util.List;
 public interface TarefasRepository extends MongoRepository<TarefasEntity, String> {
 
 
-    List <TarefasEntity> findByDataEventoBetween(LocalDateTime dataInicial, LocalDateTime dataFinal);
+    List<TarefasEntity> findByDataEventoBetweenAndStatusNotificacao(
+            LocalDateTime dataInicial,
+            LocalDateTime dataFinal,
+            StatusNotificationEnum status);
 
     List<TarefasEntity> findByEmailUsuario (String email);
 }

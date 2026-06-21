@@ -1,7 +1,7 @@
 package com.wilton.agendador.tarefas.Business.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.wilton.agendador.tarefas.Infrastructute.enums.StatusNotificEnun;
+import com.wilton.agendador.tarefas.Infrastructute.enums.StatusNotificationEnum;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -22,7 +22,7 @@ public class TarefasDTO {
     private String emailUsuario;
     @JsonFormat(shape =  JsonFormat.Shape.STRING, pattern = "dd,MM-yyyy HH:mm:ss")
     private LocalDateTime dataAlteracao;
-    private StatusNotificEnun statusNotificEnun;
+    private StatusNotificationEnum statusNotificEnun;
 
 
 

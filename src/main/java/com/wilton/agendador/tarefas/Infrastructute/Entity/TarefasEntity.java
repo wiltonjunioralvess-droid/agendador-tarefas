@@ -1,6 +1,6 @@
 package com.wilton.agendador.tarefas.Infrastructute.Entity;
 
-import com.wilton.agendador.tarefas.Infrastructute.enums.StatusNotificEnun;
+import com.wilton.agendador.tarefas.Infrastructute.enums.StatusNotificationEnum;
 import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -22,7 +22,7 @@ public class TarefasEntity {
     private LocalDateTime dataEvento;
     private String emailUsuario;
     private LocalDateTime dataAlteracao;
-    private StatusNotificEnun statusNotificEnun;
+    private StatusNotificationEnum statusNotificacao;
 
 
 }

@@ -7,7 +7,7 @@ import com.wilton.agendador.tarefas.Infrastructute.Entity.TarefasEntity;
 import com.wilton.agendador.tarefas.Infrastructute.Exceptions.ResourceNotFoundException;
 import com.wilton.agendador.tarefas.Infrastructute.Repository.TarefasRepository;
 import com.wilton.agendador.tarefas.Infrastructute.Security.JwtUtil;
-import com.wilton.agendador.tarefas.Infrastructute.enums.StatusNotificEnun;
+import com.wilton.agendador.tarefas.Infrastructute.enums.StatusNotificationEnum;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -27,7 +27,7 @@ public class TarefasService {
         String email = jwtUtil.extrairEmaildoToken(token.substring(7));
 
         dto.setDataCriacao(LocalDateTime.now());
-        dto.setStatusNotificEnun(StatusNotificEnun.PENDENTE);
+        dto.setStatusNotificEnun(StatusNotificationEnum.PENDENTE);
         dto.setEmailUsuario(email);
         TarefasEntity entity = tarefaConverter.paraTarefaEntity(dto);
 
@@ -38,7 +38,8 @@ public class TarefasService {
 
     public List<TarefasDTO> buscarTarefasPorPeriodo(LocalDateTime dataInicial, LocalDateTime dataFinal) {
         return tarefaConverter.paraTarefaDTO(
-                tarefaRepository.findByDataEventoBetween(dataInicial, dataFinal));
+                tarefaRepository.findByDataEventoBetweenAndStatusNotificacao(dataInicial, dataFinal,
+                        StatusNotificationEnum.PENDENTE));
 
     }
 
@@ -57,12 +58,12 @@ public class TarefasService {
         }
     }
 
-    public TarefasDTO alteraStatus(StatusNotificEnun status, String id) {
+    public TarefasDTO alteraStatus(StatusNotificationEnum status, String id) {
         try {
             TarefasEntity entity = tarefaRepository.findById(id).
                     orElseThrow(() -> new ResourceNotFoundException("Tarefas não encontrata: " + id));
 
-            entity.setStatusNotificEnun(status);
+            entity.setStatusNotificacao(status);
             return tarefaConverter.paraTarefaDTO(tarefaRepository.save(entity));
         } catch (ResourceNotFoundException e) {
             throw new ResourceNotFoundException("ERRO ao alterar status da tarefa: " + id, e.getCause());
